@@ -18,7 +18,6 @@
 
 [_data/profile.yml を編集](https://github.com/retsa-m/retsa-m.github.io/edit/main/_data/profile.yml)
 
-- 「Next Event」もこのファイルで設定します。title を空にすると欄ごと消えます。
 - HISTORY は [_data/history.yml](_data/history.yml)、FAVORITE は [_data/favorites.yml](_data/favorites.yml) を編集します。
 
 サイト名と説明文は [_config.yml](_config.yml)、色や文字の大きさは [assets/style.css](assets/style.css) の先頭で変えられます。

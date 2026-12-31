@@ -15,14 +15,6 @@ layout: default
     </ul>
   </div>
 </section>
-{% if p.next_event.title != '' and p.next_event.title %}
-<section class="next-event">
-  <h2>Next Event is …</h2>
-  <p>{{ p.next_event.date | escape }}</p>
-  <p class="event-title">{{ p.next_event.title | escape }}</p>
-  <p>{{ p.next_event.place | escape }}</p>
-</section>
-{% endif %}
 <div class="columns">
   <section>
     <h2>最近の記事</h2>
