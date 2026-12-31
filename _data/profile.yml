@@ -16,7 +16,7 @@ bio: |-
   2026年は前橋ウィッチーズがアツい
 
 # 次に参加するイベント。title を空にすると、この欄ごと消えます。
-next_event is …
+next_event:
   date: "2027/01/14,15"    # 例: 2027/01/01(Fri.)
   title: "劇場版『前橋ウィッチーズ』ライブ ～EPISODE of EMOEMORIES～ Chapter 1 to 5"   # 例: イベント名
   place: "Shibuya LOVEZ"   # 例: Zepp Haneda (TOKYO)
