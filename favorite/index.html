@@ -1,0 +1,13 @@
+---
+layout: default
+title: FAVORITE
+description: YU_NOの好きなアニメ
+---
+<h1>FAVORITE</h1>
+<section>
+  <h2>Anime <small>放送年月日順</small></h2>
+  <ol class="works">
+    {% for a in site.data.favorites.anime %}<li>{{ a | escape }}</li>
+    {% endfor %}
+  </ol>
+</section>

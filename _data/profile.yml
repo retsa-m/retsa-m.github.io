@@ -1,0 +1,42 @@
+# プロフィールはこのファイルだけ書き換えればOKです。
+# 公開されるので、住所・電話番号などは書かないでください。
+name: YU_NO
+tagline: ゆーの
+
+# アイコン画像。assets フォルダに画像を置き、/assets/icon.jpg のように書くと表示されます。
+icon: ""
+
+# 自己紹介(改行はそのまま反映されます)
+bio: |-
+  三重県出身。
+  四捨五入したら30。四捨五入はしないで。
+  2006年末、ニコニコ動画に出会い人生終了。
+  以降アニメ、声優、ADV、アイマス等のコンテンツをdigることに青春時代を捧げる。
+  大学進学を機に上京後、ライブやイベントに積極的に参加するようになる。
+  2025年現在通っている現場はないものの、楽しいイベントには積極的に参加する姿勢。
+
+# 次に参加するイベント。title を空にすると、この欄ごと消えます。
+next_event:
+  date: ""    # 例: 2027/01/01(Fri.)
+  title: ""   # 例: イベント名
+  place: ""   # 例: Zepp Haneda (TOKYO)
+
+# 好きなもの(行を増減できます)
+interests:
+  - アニメ
+  - 声優
+  - ADV
+  - アイマス
+  - ライブ・イベント
+  - 舞台観劇
+
+# リンク(行を増減できます)
+links:
+  - label: はてなブログ(yu-no.log)
+    url: https://retsa-m.hatenablog.com/
+  - label: Twitter
+    url: https://twitter.com/retsa_m
+  - label: Instagram
+    url: https://www.instagram.com/yu_________no
+  - label: GitHub
+    url: https://github.com/retsa-m

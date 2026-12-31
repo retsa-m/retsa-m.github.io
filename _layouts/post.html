@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="post">
+  <header>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y年%-m月%-d日' }}</time>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.tags.size > 0 %}<p class="tags">{% for tag in page.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>{% endif %}
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+  {% if page.previous or page.next %}
+  <nav class="pager" aria-label="前後の記事">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>前の記事</small>{{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>次の記事</small>{{ page.next.title | escape }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</article>

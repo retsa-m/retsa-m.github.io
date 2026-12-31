@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+<section class="intro{% if p.icon != '' and p.icon %} has-icon{% endif %}">
+  {% if p.icon != '' and p.icon %}<img class="icon" src="{{ p.icon | relative_url }}" alt="{{ p.name | escape }}のアイコン">{% endif %}
+  <div>
+    <h1>{{ p.name | escape }}</h1>
+    <p class="tagline">{{ p.tagline | escape }}</p>
+    <div class="prose">{{ p.bio | newline_to_br | markdownify }}</div>
+    <ul class="links">
+      {% for l in p.links %}<li><a href="{{ l.url | escape }}">{{ l.label | escape }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% if p.next_event.title != '' and p.next_event.title %}
+<section class="next-event">
+  <h2>Next Event is …</h2>
+  <p>{{ p.next_event.date | escape }}</p>
+  <p class="event-title">{{ p.next_event.title | escape }}</p>
+  <p>{{ p.next_event.place | escape }}</p>
+</section>
+{% endif %}
+<div class="columns">
+  <section>
+    <h2>最近の記事</h2>
+    {% assign recent = site.posts | slice: 0, 5 %}
+    {% if recent.size > 0 %}{% include post-list.html posts=recent %}
+    <p><a href="{{ '/blog/' | relative_url }}">すべての記事を見る</a></p>
+    {% else %}<p>まだ記事がありません。</p>{% endif %}
+  </section>
+  {% if p.interests.size > 0 %}
+  <section>
+    <h2>好きなもの</h2>
+    <ul class="plain">{% for i in p.interests %}<li>{{ i | escape }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</div>
