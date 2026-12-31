@@ -56,9 +56,14 @@ main { padding-top: clamp(2rem, 6vw, 4.5rem); }
 main > section + section { margin-top: 2.5rem; }
 .intro h1 { font-size: clamp(2.5rem, 1.6rem + 4.5vw, 4.5rem); line-height: 1.15; margin-bottom: .75rem; }
 .tagline { font-size: 1.25rem; margin: 0 0 1.5rem; }
-.has-icon { display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); }
-@media (min-width: 46rem) { .has-icon { grid-template-columns: 15rem minmax(0, 1fr); } }
-.icon { width: 100%; max-width: 15rem; aspect-ratio: 1; object-fit: cover; }
+.has-icon { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; gap: 1.5rem; }
+.icon { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.has-icon .intro-body { grid-column: 1 / -1; }
+@media (min-width: 46rem) {
+  .has-icon { grid-template-columns: minmax(0, 1fr) 15rem; grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 6vw, 5rem); }
+  .has-icon .icon { grid-area: 1 / 2 / span 2; }
+  .has-icon .intro-body { grid-column: 1; }
+}
 .next-event { padding: 2rem 1.25rem; background: var(--band); text-align: center; }
 .next-event p { margin: .25rem 0; }
 .next-event .event-title { font-size: 1.125rem; font-weight: 700; }

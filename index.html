@@ -3,10 +3,12 @@ layout: default
 ---
 {% assign p = site.data.profile %}
 <section class="intro{% if p.icon != '' and p.icon %} has-icon{% endif %}">
-  {% if p.icon != '' and p.icon %}<img class="icon" src="{{ p.icon | relative_url }}" alt="{{ p.name | escape }}のアイコン">{% endif %}
-  <div>
+  <div class="intro-name">
     <h1>{{ p.name | escape }}</h1>
     <p class="tagline">{{ p.tagline | escape }}</p>
+  </div>
+  {% if p.icon != '' and p.icon %}<img class="icon" src="{{ p.icon | relative_url }}" alt="{{ p.name | escape }}のアイコン" width="640" height="640">{% endif %}
+  <div class="intro-body">
     <div class="prose">{{ p.bio | newline_to_br | markdownify }}</div>
     <ul class="links">
       {% for l in p.links %}<li><a href="{{ l.url | escape }}">{{ l.label | escape }}</a></li>{% endfor %}

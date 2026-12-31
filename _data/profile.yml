@@ -4,7 +4,7 @@ name: YU_NO
 tagline: ゆーの
 
 # アイコン画像。assets フォルダに画像を置き、/assets/icon.jpg のように書くと表示されます。
-icon: ""
+icon: /assets/icon.jpg
 
 # 自己紹介(改行はそのまま反映されます)
 bio: |-
