@@ -53,9 +53,7 @@ main > section + section { margin-top: 2.5rem; }
 }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; margin-top: 1.25rem; }
 
-.columns { display: grid; gap: 3rem clamp(2.5rem, 7vw, 6rem); margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
-@media (min-width: 46rem) { .columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
-.plain { list-style: none; }
+main > .recent { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
 .post-list { list-style: none; }
 .post-list li { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding: .625rem 0; }
 .post-list a { flex: 1 1 14rem; }

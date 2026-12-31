@@ -15,18 +15,10 @@ layout: default
     </ul>
   </div>
 </section>
-<div class="columns">
-  <section>
-    <h2>最近の記事</h2>
-    {% assign recent = site.posts | slice: 0, 5 %}
-    {% if recent.size > 0 %}{% include post-list.html posts=recent %}
-    <p><a href="{{ '/blog/' | relative_url }}">すべての記事を見る</a></p>
-    {% else %}<p>まだ記事がありません。</p>{% endif %}
-  </section>
-  {% if p.interests.size > 0 %}
-  <section>
-    <h2>好きなもの</h2>
-    <ul class="plain">{% for i in p.interests %}<li>{{ i | escape }}</li>{% endfor %}</ul>
-  </section>
-  {% endif %}
-</div>
+<section class="recent">
+  <h2>最近の記事</h2>
+  {% assign recent = site.posts | slice: 0, 5 %}
+  {% if recent.size > 0 %}{% include post-list.html posts=recent %}
+  <p><a href="{{ '/blog/' | relative_url }}">すべての記事を見る</a></p>
+  {% else %}<p>まだ記事がありません。</p>{% endif %}
+</section>
