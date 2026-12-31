@@ -4,10 +4,16 @@ title: FAVORITE
 description: YU_NOの好きなアニメ
 ---
 <h1>FAVORITE</h1>
-<section>
-  <h2>Anime <small>放送年月日順</small></h2>
-  <ol class="works">
-    {% for a in site.data.favorites.anime %}<li>{{ a | escape }}</li>
+<h2>Anime <small>放送年月日順</small></h2>
+{% assign decade = 0 %}
+{% for y in site.data.favorites.anime %}
+{% assign d = y.year | divided_by: 10 | times: 10 %}
+{% if d != decade %}{% assign decade = d %}<h3 class="decade">{{ d }}年代</h3>{% endif %}
+<section class="year">
+  <h4>{{ y.year }}年</h4>
+  <ul class="works">
+    {% for a in y.titles %}<li>{{ a | escape }}</li>
     {% endfor %}
-  </ol>
+  </ul>
 </section>
+{% endfor %}
