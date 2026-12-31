@@ -58,8 +58,7 @@ main > .recent { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid va
 .post-list li { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding: .625rem 0; }
 .post-list a { flex: 1 1 14rem; }
 time, dt { color: var(--muted); font-variant-numeric: tabular-nums; }
-.timeline { max-width: 46rem; }
-.timeline div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0 1.5rem; padding: .625rem 0; }
+.timeline div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1.5rem; padding: .625rem 0; }
 @media (max-width: 34rem) { .timeline div { grid-template-columns: minmax(0, 1fr); } }
 .works { columns: 17rem; column-gap: 3rem; margin: 0; padding: 0; list-style: none; }
 .works li { break-inside: avoid; padding: .2rem 0 .2rem 1em; text-indent: -1em; line-height: 1.6; }
