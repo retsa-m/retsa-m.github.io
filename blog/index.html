@@ -3,11 +3,17 @@ layout: default
 title: BLOG
 ---
 <h1>BLOG</h1>
-{% if site.posts.size > 0 %}{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-{% for y in years %}
-<section>
-  <h2>{{ y.name }}年</h2>
-  {% include post-list.html posts=y.items %}
-</section>
+{% for post in site.posts %}
+<article class="post entry">
+  <header>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y年%-m月%-d日' }}</time>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    {% if post.tags.size > 0 %}<p class="tags">{% for tag in post.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>{% endif %}
+  </header>
+  <div class="prose">
+{{ post.content }}
+  </div>
+</article>
+{% else %}
+<p>まだ記事がありません。</p>
 {% endfor %}
-{% else %}<p>まだ記事がありません。</p>{% endif %}
