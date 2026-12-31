@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --bg: #121212;      /* 背景 */
+  --bg: #1c1c1c;      /* 背景 */
   --text: #e4e4e4;    /* 文字 */
   --muted: #a3a3a3;   /* 日付など控えめな文字 */
-  --line: #383838;    /* 区切り線 */
+  --line: #414141;    /* 区切り線 */
   --accent: #8fbfe8;  /* リンク */
   --mark: #999999;    /* メニューの下線 */
-  --band: #1f1f1f;    /* Next Event の背景 */
-  --code: #262626;    /* コードの背景 */
+  --band: #2b2b2b;    /* Next Event の背景 */
+  --code: #2b2b2b;    /* コードの背景 */
 }
 * { box-sizing: border-box; }
 body {
