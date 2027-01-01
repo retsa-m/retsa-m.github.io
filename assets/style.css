@@ -82,6 +82,7 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .tags span::before { content: "#"; }
 .prose { max-width: 42rem; text-wrap: pretty; }
 .post .prose { line-height: 1.9; }
+.post .prose :is(p, li) { text-align: justify; } /* 行の右端をそろえる */
 .prose > * { margin: 0 0 1.5rem; }
 .post .prose > :not(:last-child) { margin-bottom: 1.75rem; }
 .prose > :last-child { margin-bottom: 0; }
