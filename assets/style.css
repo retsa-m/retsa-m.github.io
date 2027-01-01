@@ -98,6 +98,8 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .link-card :is(strong, span, small) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .link-card span { margin-top: .25rem; color: var(--muted); font-size: .875rem; }
 .link-card small { margin-top: .375rem; color: var(--muted); font-size: .8125rem; }
+.prose .twitter-tweet { margin: 0 0 1.5rem !important; } /* Xの埋め込み */
+.twitter-tweet iframe { color-scheme: light; } /* 四隅が白くなるのを防ぐ */
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose :is(th, td) { padding: .4rem .8rem; border: 1px solid var(--line); text-align: start; }
 code { background: var(--code); padding: .15em .35em; border-radius: 3px; font-size: .9em; }
