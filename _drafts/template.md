@@ -17,3 +17,8 @@ tags: [タグ1, タグ2]
 画像は assets フォルダに置いて、次のように書きます(先頭と末尾の ` は外す)。
 
 `![画像の説明](/assets/photo.jpg)`
+
+
+カード型のリンクは次のように書きます(前後に空行を入れる。text と image は省略可)。
+
+{% include card.html url="https://example.com/" title="リンク先のタイトル" text="説明文" image="/assets/photo.jpg" %}

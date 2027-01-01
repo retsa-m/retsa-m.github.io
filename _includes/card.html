@@ -1,0 +1,7 @@
+{%- assign host = include.url | split: '/' | slice: 2 | first | remove_first: 'www.' -%}
+<div class="link-card"><a href="{{ include.url | escape }}"><article>
+{%- if include.image %}<img src="{{ include.image | escape }}" alt="" loading="lazy">{% endif -%}
+<div><strong>{{ include.title | default: include.url | escape }}</strong>
+{%- if include.text %}<span>{{ include.text | escape }}</span>{% endif -%}
+{%- if host != "" %}<small>{{ host | escape }}</small>{% endif -%}
+</div></article></a></div>
