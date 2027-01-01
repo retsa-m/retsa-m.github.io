@@ -26,5 +26,6 @@
     <span>© {{ site.time | date: '%Y' }} {{ site.data.profile.name }}</span>
     <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
   </footer>
+  {% if content contains 'data-random' %}<script type="module" src="{{ '/assets/art.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 </body>
 </html>

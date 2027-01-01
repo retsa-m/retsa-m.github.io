@@ -1,0 +1,39 @@
+{%- comment -%}
+記事ごとの縦線の模様。何も書かなければ日付とアドレスから自動で決まり、いつも同じ模様になる。
+記事の先頭に書ける指定:
+  art: 2 (別の模様) / art: ランダム (開くたびに変わる) / art: false (非表示)
+  art_color: ピンク / art_color: [赤, 黄] / art_color: "#ff8800" / art_color: ランダム
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- if p.art != false -%}
+{%- assign names = "赤,ピンク,オレンジ,黄,緑,水色,青,紫,白" | split: "," -%}
+{%- assign codes = "#e5737d,#f0a3c0,#f0a868,#ead27a,#8cc9a1,#8fbfe8,#6f8fe0,#b59be6,#e4e4e4" | split: "," -%}
+{%- assign widths = "1,1,2,1,3,1,6" | split: "," -%}
+{%- assign random = "" -%}
+{%- if p.art == "ランダム" or p.art == "random" -%}{%- assign random = "shape" -%}{%- endif -%}
+{%- assign wanted = p.art_color | default: "水色" | join: "," | split: "," -%}
+{%- if wanted[0] == "ランダム" or wanted[0] == "random" -%}{%- assign random = random | append: " color" -%}{%- assign wanted = "水色,ピンク" | split: "," -%}{%- endif -%}
+{%- assign accents = wanted | size | at_most: 4 -%}
+{%- capture style -%}{%- for w in wanted limit: 4 -%}{%- assign code = w | strip -%}
+{%- for name in names -%}{%- if name == code -%}{%- assign code = codes[forloop.index0] -%}{%- break -%}{%- endif -%}{%- endfor -%}
+--a{{ forloop.index0 }}:{{ code }};{%- endfor -%}{%- endcapture -%}
+{%- assign n = p.date | date: "%s" | divided_by: 86400 | times: 131 -%}
+{%- assign slug = p.url | size | times: 977 -%}
+{%- assign extra = p.art | times: 4241 -%}
+{%- assign n = n | plus: slug | plus: extra | modulo: 30268 | plus: 1 | times: 171 | modulo: 30269 -%}
+{%- assign slot = n | modulo: 23 -%}
+{%- assign n = n | times: 171 | modulo: 30269 -%}{%- assign step = n | modulo: 18 | plus: 3 -%}
+<svg class="art" viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true" style="{{ style | escape }}"{% if random != "" %} data-random="{{ random | strip }}"{% endif %}>
+{%- for i in (0..9) -%}
+{%- assign n = n | times: 171 | modulo: 30269 -%}{%- assign w = n | modulo: 7 -%}
+{%- assign n = n | times: 171 | modulo: 30269 -%}{%- assign tone = n | modulo: 3 -%}
+{%- assign n = n | times: 171 | modulo: 30269 -%}{%- assign top = n | modulo: 36 -%}
+{%- assign n = n | times: 171 | modulo: 30269 -%}{%- assign length = n | modulo: 36 | plus: top -%}{%- assign length = 100 | minus: length -%}
+{%- assign x = slot | times: 10.6 | round: 1 -%}
+{%- assign width = widths[w] | plus: 0 -%}
+{%- if i < accents or i == 4 -%}{%- assign color = i | modulo: accents | prepend: "a" -%}{%- assign width = width | at_least: 2 -%}{%- else -%}{%- assign color = tone | prepend: "g" -%}{%- endif -%}
+<rect class="{{ color }}" x="{{ x }}" y="{{ top }}" width="{{ width }}" height="{{ length }}"/>
+{%- assign slot = slot | plus: step | modulo: 23 -%}
+{%- endfor -%}
+</svg>
+{%- endif -%}
