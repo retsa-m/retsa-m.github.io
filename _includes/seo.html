@@ -1,0 +1,13 @@
+{%- comment -%} カードや埋め込みで始まる記事は、説明文(検索・シェア用)を本文の最初の段落から作る {%- endcomment -%}
+{%- capture tags -%}{% seo %}{%- endcapture -%}
+{%- if page.collection == "posts" and page.description == nil -%}
+  {%- assign head = page.excerpt | strip | slice: 0, 3 -%}
+  {%- if head != "<p>" -%}
+    {%- assign old = tags | split: '<meta name="description" content="' -%}
+    {%- assign old = old[1] | split: '" />' | first -%}
+    {%- assign new = page.content | split: "<p>" -%}
+    {%- assign new = new[1] | split: "</p>" | first | strip_html | normalize_whitespace | escape_once | remove: "\" -%}
+    {%- if old and old != "" and new and new != "" -%}{%- assign tags = tags | replace: old, new -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{{ tags }}

@@ -70,7 +70,7 @@ main > .year + .year { margin-top: 0; }
 h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-weight: 400; }
 .timeline dd { margin: 0; }
 
-.post { max-width: 42rem; margin-inline: auto; }
+.post, main:has(> .entry) { max-width: 38rem; margin-inline: auto; } /* 1行は全角38文字まで */
 .post > header { margin-bottom: 2.5rem; }
 .entry { margin-inline: 0; padding-top: 1.5rem; }
 .entry + .entry { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--line); }
@@ -81,7 +81,9 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .tags { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0; color: var(--muted); font-size: .875rem; }
 .tags span::before { content: "#"; }
 .prose { max-width: 42rem; text-wrap: pretty; }
+.post .prose { line-height: 1.9; }
 .prose > * { margin: 0 0 1.5rem; }
+.post .prose > :not(:last-child) { margin-bottom: 1.75rem; }
 .prose > :last-child { margin-bottom: 0; }
 .post .prose p { white-space: pre-line; } /* 記事の改行をそのまま表示 */
 .prose h2 { font-size: 1.5rem; margin-top: 3rem; }
@@ -98,7 +100,7 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .link-card :is(strong, span, small) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .link-card span { margin-top: .25rem; color: var(--muted); font-size: .875rem; }
 .link-card small { margin-top: .375rem; color: var(--muted); font-size: .8125rem; }
-.prose .twitter-tweet { margin: 0 0 1.5rem !important; } /* Xの埋め込み */
+.prose .twitter-tweet { margin: 0 0 1.75rem !important; } /* Xの埋め込み */
 .twitter-tweet iframe { color-scheme: light; } /* 四隅が白くなるのを防ぐ */
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose :is(th, td) { padding: .4rem .8rem; border: 1px solid var(--line); text-align: start; }
