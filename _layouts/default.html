@@ -14,7 +14,7 @@
   <header class="site-header">
     <nav aria-label="メイン">
       {% assign items = "/,INDEX|/history/,HISTORY|/favorite/,FAVORITE|/blog/,BLOG" | split: "|" %}
-      {% for item in items %}{% assign i = item | split: "," %}<a href="{{ i[0] | relative_url }}"{% if page.url == i[0] %} aria-current="page"{% endif %}>{{ i[1] }}</a>
+      {% for item in items %}{% assign i = item | split: "," %}<a href="{{ i[0] | relative_url }}"{% if page.url == i[0] %} aria-current="page"{% endif %} data-label="{{ i[1] }}">{{ i[1] }}</a>
       {% endfor %}
     </nav>
     <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>

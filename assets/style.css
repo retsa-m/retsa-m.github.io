@@ -5,7 +5,7 @@
   --muted: #a3a3a3;   /* 日付など控えめな文字 */
   --line: #414141;    /* 区切り線 */
   --accent: #8fbfe8;  /* リンク */
-  --mark: #999999;    /* メニューの下線 */
+  --mark: #999999;    /* メニューの▲ */
   --code: #2b2b2b;    /* コードの背景 */
 }
 * { box-sizing: border-box; }
@@ -66,9 +66,15 @@ ul, dl { margin: 0; padding: 0; }
 /* スマホではメニューと名前を1行に収める */
 @media (max-width: 40rem) {
   .site-header { column-gap: .5rem; font-size: .875rem; }
-  .site-header nav { column-gap: .75rem; }
+  .site-header nav { column-gap: .625rem; }
 }
-nav [aria-current="page"] { box-shadow: inset 0 -3px var(--mark); }
+/* メニュー。細い線の上の▲が今のページ */
+.site-header nav { border-bottom: 1px solid var(--line); }
+.site-header nav a { position: relative; color: var(--muted); text-align: center; }
+.site-header nav a:hover { color: var(--accent); }
+.site-header nav [aria-current="page"] { color: var(--text); font-weight: 700; }
+.site-header nav a::after { content: attr(data-label) / ""; display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; } /* 太字の幅を先に取り、ページを移っても文字が動かないように */
+.site-header nav [aria-current="page"]::before { content: ""; position: absolute; bottom: 0; left: calc(50% - 5px); border: solid transparent; border-width: 0 5px 5px; border-bottom-color: var(--mark); }
 .site-footer { margin-top: 5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 
 main { padding-top: clamp(1rem, 3vw, 2rem); }
