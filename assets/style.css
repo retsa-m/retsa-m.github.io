@@ -19,6 +19,26 @@ body {
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
+/* 背景の装飾。PCは本文の両脇に縦線、スマホは紙のようなざらつき */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(#333, #333) calc(50% - 38.5rem) 0% / 1px 62% no-repeat,
+    linear-gradient(#292929, #292929) calc(50% - 36rem) 100% / 3px 80% no-repeat,
+    linear-gradient(#484848, #484848) calc(50% - 35rem) 70% / 1px 45% no-repeat,
+    linear-gradient(#303030, #303030) calc(50% - 32.5rem) 20% / 1px 70% no-repeat,
+    linear-gradient(#303030, #303030) calc(50% + 32rem) 90% / 1px 75% no-repeat,
+    linear-gradient(#484848, #484848) calc(50% + 34.5rem) 15% / 1px 38% no-repeat,
+    linear-gradient(#292929, #292929) calc(50% + 35.5rem) 0% / 3px 85% no-repeat,
+    linear-gradient(#383838, #383838) calc(50% + 38rem) 65% / 1px 55% no-repeat;
+}
+@media (max-width: 40rem), (max-width: 65rem) and (pointer: coarse) {
+  body::before { background: url("noise.png") 0 0 / 128px; }
+}
 /* スマホでは余白を文字幅に合わせ、左右の空きをそろえる */
 @media (max-width: 40rem) { body { padding-inline: calc((100% - round(down, 100% - 2.5rem, 1rem)) / 2); } }
 a { color: var(--accent); text-underline-offset: .25em; text-decoration-thickness: 1px; }
