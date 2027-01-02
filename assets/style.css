@@ -41,7 +41,12 @@ ul, dl { margin: 0; padding: 0; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .site-header a { color: inherit; text-decoration: none; padding: .5rem 0; }
 .site-header a:hover { color: var(--accent); }
-.site-name { font-weight: 700; }
+.site-name { margin-left: auto; font-weight: 700; }
+/* スマホではメニューと名前を1行に収める */
+@media (max-width: 40rem) {
+  .site-header { column-gap: .5rem; font-size: .875rem; }
+  .site-header nav { column-gap: .75rem; }
+}
 nav [aria-current="page"] { box-shadow: inset 0 -3px var(--mark); }
 .site-footer { margin-top: 5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 

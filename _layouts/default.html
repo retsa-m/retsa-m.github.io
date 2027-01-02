@@ -12,12 +12,12 @@
 <body>
   <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header">
-    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav aria-label="メイン">
       {% assign items = "/,INDEX|/history/,HISTORY|/favorite/,FAVORITE|/blog/,BLOG" | split: "|" %}
       {% for item in items %}{% assign i = item | split: "," %}<a href="{{ i[0] | relative_url }}"{% if page.url == i[0] %} aria-current="page"{% endif %}>{{ i[1] }}</a>
       {% endfor %}
     </nav>
+    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   </header>
   <main id="main">
 {{ content }}
