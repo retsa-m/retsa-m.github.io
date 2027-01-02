@@ -109,11 +109,11 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .timeline dd { margin: 0; }
 
 .post > :is(.prose, .pager) { max-width: 38rem; } /* 1行は全角38文字まで */
-/* 日付・題名・タグをひとまとまりに */
+/* 題名の下に日付とタグを1行で */
 .post > header { margin-bottom: 1.25rem; }
-.post > header time { display: block; line-height: 1.4; }
 .post > header :is(h1, h2) { margin: .125rem 0; font-size: 1.75rem; }
-.post > header .tags { row-gap: .25rem; line-height: 1.4; }
+.meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.meta span::before { content: "#"; }
 .entry { padding-top: 1.5rem; }
 .entry + .entry { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--line); }
 .entry > header a { color: inherit; text-decoration: none; }
@@ -127,7 +127,7 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .art .a2 { fill: var(--a2); }
 .art .a3 { fill: var(--a3); }
 .art :is(.a0, .a1, .a2, .a3) { opacity: .8; }
-/* 広い画面では左に日付と題名、右に本文 */
+/* 広い画面では左に題名と日付、右に本文 */
 @media (min-width: 60rem) {
   .post { display: grid; grid-template-columns: minmax(0, 1fr) 38rem; column-gap: 3rem; }
   .post > header { margin: 0; }
@@ -136,8 +136,6 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
   .art { display: block; flex: 1 1 0; min-height: 0; width: 100%; margin-top: 2rem; } /* 本文の下端まで伸びる */
   .entry, .entry + .entry { margin-top: 0; padding-block: 3rem; border-top: 1px solid var(--line); }
 }
-.tags { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0; color: var(--muted); font-size: .875rem; }
-.tags span::before { content: "#"; }
 .memo { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; line-height: 1.8; white-space: pre-line; }
 .prose { max-width: 42rem; text-wrap: pretty; }
 .post .prose { line-height: 1.9; text-wrap: wrap; }

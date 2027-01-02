@@ -3,9 +3,8 @@ layout: default
 ---
 <article class="post">
   <header>
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y年%-m月%-d日' }}</time>
     <h1>{{ page.title | escape }}</h1>
-    {% if page.tags.size > 0 %}<p class="tags">{% for tag in page.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>{% endif %}
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y年%-m月%-d日' }}</time>{% for tag in page.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>
     {% if page.memo %}<p class="memo">{{ page.memo | strip | escape }}</p>{% endif %}
     {% include art.html post=page %}
   </header>
