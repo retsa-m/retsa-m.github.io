@@ -109,11 +109,13 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .timeline dd { margin: 0; }
 
 .post > :is(.prose, .pager) { max-width: 38rem; } /* 1行は全角38文字まで */
-.post > header { margin-bottom: 2.5rem; }
+/* 日付・題名・タグをひとまとまりに */
+.post > header { margin-bottom: 1.25rem; }
+.post > header time { display: block; line-height: 1.4; }
+.post > header :is(h1, h2) { margin: .125rem 0; font-size: 1.75rem; }
+.post > header .tags { row-gap: .25rem; line-height: 1.4; }
 .entry { padding-top: 1.5rem; }
 .entry + .entry { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--line); }
-.entry > header { margin-bottom: 1.5rem; }
-.entry > header h2 { margin: 0 0 .25rem; font-size: 1.75rem; }
 .entry > header a { color: inherit; text-decoration: none; }
 .entry > header a:hover { color: var(--accent); text-decoration: underline; }
 .art { display: none; } /* 縦線の模様は左の列がある広い画面だけ */
@@ -125,18 +127,10 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .art .a2 { fill: var(--a2); }
 .art .a3 { fill: var(--a3); }
 .art :is(.a0, .a1, .a2, .a3) { opacity: .8; }
-/* 縦に並ぶ画面では日付・題名・タグをひとまとまりに */
-@media (max-width: 59.99rem) {
-  .post > header { margin-bottom: 1.25rem; }
-  .post > header time { display: block; line-height: 1.4; }
-  .post > header :is(h1, h2) { margin: .125rem 0; font-size: 1.75rem; }
-  .post > header .tags { row-gap: .25rem; line-height: 1.4; }
-}
 /* 広い画面では左に日付と題名、右に本文 */
 @media (min-width: 60rem) {
   .post { display: grid; grid-template-columns: minmax(0, 1fr) 38rem; column-gap: 3rem; }
   .post > header { margin: 0; }
-  .post > header h1 { margin: 0 0 .25rem; font-size: 1.75rem; }
   .post > :is(.prose, .pager) { grid-column: 2; }
   .post > header { display: flex; flex-direction: column; align-items: stretch; }
   .art { display: block; flex: 1 1 0; min-height: 0; width: 100%; margin-top: 2rem; } /* 本文の下端まで伸びる */
