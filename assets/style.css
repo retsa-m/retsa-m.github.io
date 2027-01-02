@@ -65,7 +65,7 @@ main > section + section { margin-top: 2.5rem; }
 /* 広い画面では左に画像、右に名前と文(記事と同じ列の幅) */
 @media (min-width: 60rem) {
   .has-icon { grid-template-columns: minmax(0, 1fr) 38rem; column-gap: 3rem; }
-  .has-icon .icon { grid-area: 1 / 1 / span 2; }
+  .has-icon .icon { grid-area: 1 / 1 / span 2; height: 0; min-height: 100%; aspect-ratio: auto; } /* 右の列と同じ高さの縦長に */
   .has-icon :is(.intro-name, .intro-body) { grid-column: 2; }
   .has-icon h1 { margin-top: -.75rem; } /* 文字の上端を画像にそろえる */
 }
