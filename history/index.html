@@ -3,7 +3,7 @@ layout: default
 title: HISTORY
 description: YU_NOのオタク遍歴
 ---
-<h1>HISTORY</h1>
+<h1 class="page-title">HISTORY</h1>
 <dl class="timeline">
   {% for t in site.data.history %}<div><dt>{{ t.when | escape }}</dt><dd>{{ t.what | escape }}</dd></div>
   {% endfor %}

@@ -28,6 +28,10 @@ h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
 h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); margin: 0 0 1rem; }
 h2 { font-size: 1.125rem; margin: 0 0 .75rem; }
 ul, dl { margin: 0; padding: 0; }
+/* ページの見出しは画面に出さず、読み上げソフトにだけ伝える */
+.page-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page-title + .entry { padding-top: 0; border-top: 0; }
+.page-title + .timeline > :first-child { padding-top: 0; }
 
 .skip { position: absolute; left: 1rem; top: -4rem; padding: .5rem 1rem; background: var(--bg); }
 .skip:focus { top: 1rem; }
@@ -41,7 +45,7 @@ ul, dl { margin: 0; padding: 0; }
 nav [aria-current="page"] { box-shadow: inset 0 -3px var(--mark); }
 .site-footer { margin-top: 5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 
-main { padding-top: clamp(2rem, 6vw, 4.5rem); }
+main { padding-top: clamp(1rem, 3vw, 2rem); }
 main > section + section { margin-top: 2.5rem; }
 .intro h1 { font-size: clamp(2.5rem, 1.6rem + 4.5vw, 4.5rem); line-height: 1.15; margin-bottom: .75rem; }
 .tagline { font-size: 1.25rem; margin: 0 0 1.5rem; }
