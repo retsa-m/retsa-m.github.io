@@ -9,6 +9,7 @@
   --code: #2b2b2b;    /* コードの背景 */
 }
 * { box-sizing: border-box; }
+html { scrollbar-gutter: stable; } /* スクロールバーの有無でページが横にずれないように */
 body {
   margin: 0 auto;
   max-width: 62rem;
@@ -105,6 +106,11 @@ time, dt { color: var(--muted); font-variant-numeric: tabular-nums; }
 .year { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0 1.5rem; padding: .75rem 0; }
 .year h4 { margin: 0; padding: .2rem 0; color: var(--muted); font-size: 1rem; font-weight: 400; line-height: 1.6; }
 main > .year + .year { margin-top: 0; }
+/* 広い画面では作品名の始まりをHISTORYとそろえる */
+@media (min-width: 60rem) {
+  .year { grid-template-columns: 6rem minmax(0, 1fr); }
+  .works { column-gap: 2rem; }
+}
 @media (max-width: 34rem) { .year { grid-template-columns: minmax(0, 1fr); } }
 h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-weight: 400; }
 .timeline dd { margin: 0; }
