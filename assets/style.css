@@ -125,6 +125,13 @@ h2 small { margin-left: .5rem; color: var(--muted); font-size: .875rem; font-wei
 .art .a2 { fill: var(--a2); }
 .art .a3 { fill: var(--a3); }
 .art :is(.a0, .a1, .a2, .a3) { opacity: .8; }
+/* 縦に並ぶ画面では日付・題名・タグをひとまとまりに */
+@media (max-width: 59.99rem) {
+  .post > header { margin-bottom: 1.25rem; }
+  .post > header time { display: block; line-height: 1.4; }
+  .post > header :is(h1, h2) { margin: .125rem 0; font-size: 1.75rem; }
+  .post > header .tags { row-gap: .25rem; line-height: 1.4; }
+}
 /* 広い画面では左に日付と題名、右に本文 */
 @media (min-width: 60rem) {
   .post { display: grid; grid-template-columns: minmax(0, 1fr) 38rem; column-gap: 3rem; }
